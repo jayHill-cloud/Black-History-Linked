@@ -1,0 +1,425 @@
+
+/* ===================================
+   EVENT DETAILS PAGE
+=================================== */
+
+.event-details-page {
+  min-height: 100vh;
+  background: #f4e7cc;
+  color: #211b18;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+}
+
+/* ===================================
+   HERO
+=================================== */
+
+.event-hero {
+  padding: 55px 7% 85px;
+  border-bottom: 1px solid #d8c5a4;
+}
+
+.event-back-link {
+  display: inline-block;
+  color: #ad302c;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.event-back-link:hover {
+  opacity: 0.65;
+}
+
+.event-hero-content {
+  max-width: 1100px;
+  padding-top: 75px;
+}
+
+.event-eyebrow,
+.event-section-label {
+  color: #ad302c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.event-hero h1 {
+  max-width: 1000px;
+  margin: 22px 0 30px;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(3rem, 6.5vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.event-hero-description {
+  max-width: 780px;
+  color: #514840;
+  font-size: 1.2rem;
+  line-height: 1.85;
+}
+
+/* ===================================
+   EVENT METADATA
+=================================== */
+
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px 65px;
+  margin-top: 65px;
+  padding-top: 30px;
+  border-top: 1px solid #d8c5a4;
+}
+
+.event-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-meta-label {
+  color: #8c7968;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.event-meta strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ===================================
+   MAIN CONTENT LAYOUT
+=================================== */
+
+.event-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+  gap: 80px;
+  padding: 100px 7%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.event-main-content {
+  min-width: 0;
+}
+
+.event-section {
+  margin-bottom: 80px;
+}
+
+.event-section h2,
+.event-significance h2 {
+  margin: 16px 0 25px;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(2rem, 3vw, 3.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.event-body-text,
+.event-significance p:not(.event-section-label) {
+  color: #514840;
+  font-size: 1.1rem;
+  line-height: 1.95;
+}
+
+/* ===================================
+   HISTORICAL SIGNIFICANCE
+=================================== */
+
+.event-significance {
+  padding: 40px;
+  margin-bottom: 80px;
+  background: #fff8e9;
+  border-left: 4px solid #ad302c;
+}
+
+.event-significance h2 {
+  font-size: 2.2rem;
+}
+
+/* ===================================
+   HISTORICAL SOURCES
+=================================== */
+
+.event-sources {
+  padding-top: 15px;
+}
+
+.event-source-list {
+  padding-left: 20px;
+}
+
+.event-source-list li {
+  margin-bottom: 15px;
+}
+
+.event-source-list a {
+  color: #ad302c;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.event-sources-empty {
+  color: #74685b;
+  line-height: 1.8;
+  font-style: italic;
+}
+
+/* ===================================
+   SIDEBAR
+=================================== */
+
+.event-sidebar {
+  align-self: start;
+}
+
+.event-sidebar-card {
+  padding: 32px;
+  background: #fff8e9;
+  border: 1px solid #dfcfb3;
+}
+
+.event-sidebar-card h3 {
+  margin: 18px 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.9rem;
+  line-height: 1.25;
+}
+
+.event-sidebar-card p:not(.event-section-label) {
+  color: #514840;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.event-sidebar-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: #ad302c;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.event-sidebar-link:hover {
+  text-decoration: underline;
+}
+
+/* ===================================
+   PREVIOUS / NEXT EVENTS
+=================================== */
+
+.event-pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 45px 7% 90px;
+  border-top: 1px solid #d8c5a4;
+}
+
+.event-pagination-link {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 45%;
+  color: #211b18;
+  text-decoration: none;
+}
+
+.event-pagination-link span {
+  color: #ad302c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.event-pagination-link strong {
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.4rem;
+}
+
+.event-pagination-link:hover strong {
+  color: #ad302c;
+}
+
+.event-pagination-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* ===================================
+   EVENT NOT FOUND
+=================================== */
+
+.event-not-found {
+  padding: 120px 7%;
+  min-height: 65vh;
+}
+
+.event-not-found h1 {
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.event-not-found p {
+  margin-bottom: 30px;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+=================================== */
+
+@media (max-width: 900px) {
+  .event-body {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 70px 6%;
+  }
+
+  .event-hero {
+    padding: 45px 6% 65px;
+  }
+
+  .event-hero-content {
+    padding-top: 50px;
+  }
+
+  .event-sidebar {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .event-hero h1 {
+    font-size: 3rem;
+  }
+
+  .event-hero-description {
+    font-size: 1rem;
+  }
+
+  .event-meta {
+    gap: 25px;
+    margin-top: 40px;
+  }
+
+  .event-significance {
+    padding: 25px;
+  }
+
+  .event-significance h2 {
+    font-size: 1.8rem;
+  }
+
+  .event-pagination {
+    padding: 35px 6% 65px;
+  }
+
+  .event-pagination-link strong {
+    font-size: 1rem;
+  }
+}
+
+
+/* ===================================
+   HISTORICAL PATHWAYS
+=================================== */
+
+.event-pathways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.event-pathway-tag {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 1px solid #ad302c;
+  background: #fff8e9;
+  color: #ad302c;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ===================================
+   HISTORICAL CONNECTIONS
+=================================== */
+
+.event-connections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.event-connection-card {
+  background: #fff8e9;
+  border: 1px solid #dfcfb3;
+  padding: 30px;
+  transition: border-color 0.2s ease;
+}
+
+.event-connection-card:hover {
+  border-color: #ad302c;
+}
+
+.event-connection-type {
+  display: block;
+  color: #ad302c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.event-connection-card h3 {
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.7rem;
+  margin: 15px 0;
+}
+
+.event-connection-card h3 a {
+  color: #211b18;
+  text-decoration: none;
+}
+
+.event-connection-card h3 a:hover {
+  color: #ad302c;
+}
+
+.event-connection-card p {
+  color: #514840;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* ===================================
+   SOURCE METADATA
+=================================== */
+
+.event-source-meta {
+  color: #74685b;
+  font-size: 0.85rem;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .event-connection-card {
+    padding: 22px;
+  }
+
+  .event-connection-card h3 {
+    font-size: 1.4rem;
+  }
+}

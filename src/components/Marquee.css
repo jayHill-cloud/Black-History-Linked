@@ -1,0 +1,99 @@
+/*
+   BLACK HISTORY LINKED MARQUEE
+*/
+
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  background: #211b18;
+  color: #f4e7cc;
+  padding: 22px 0;
+  border-top: 1px solid #ad302c;
+  border-bottom: 1px solid #ad302c;
+}
+
+/* Moving content */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 35s linear infinite;
+}
+
+/* Each identical group */
+
+.marquee-items {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* Each message */
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 35px;
+  padding-right: 35px;
+}
+
+/* Typography */
+
+.marquee-text {
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+/* Decorative gold star */
+
+.marquee-symbol {
+  color: #e0a800;
+  font-size: 1.3rem;
+}
+
+/* Continuous animation */
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause when hovered or keyboard-focused */
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .marquee {
+    padding: 16px 0;
+  }
+
+  .marquee-text {
+    font-size: 0.72rem;
+  }
+
+  .marquee-item {
+    gap: 22px;
+    padding-right: 22px;
+  }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

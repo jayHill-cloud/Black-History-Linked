@@ -1,0 +1,262 @@
+
+/* =========================================
+   MODERN ISSUES PAGE
+========================================= */
+
+.issues-page {
+  min-height: 100vh;
+  background: #f4e7cc;
+  color: #211b18;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+}
+
+/* HERO */
+
+.issues-hero {
+  padding: 100px 7% 95px;
+  border-bottom: 1px solid #d8c5a4;
+}
+
+.issues-eyebrow,
+.issues-section-label {
+  color: #ad302c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.issues-hero h1 {
+  max-width: 1100px;
+  margin: 24px 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+}
+
+.issues-hero h1 em {
+  color: #ad302c;
+  font-weight: 500;
+}
+
+.issues-intro {
+  max-width: 700px;
+  color: #514840;
+  font-size: 1.15rem;
+  line-height: 1.9;
+}
+
+/* CONTENT */
+
+.issues-content {
+  padding: 85px 7% 120px;
+}
+
+.issues-heading {
+  max-width: 800px;
+  margin-bottom: 40px;
+}
+
+.issues-heading h2 {
+  margin: 15px 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  letter-spacing: -0.04em;
+}
+
+.issues-heading p:not(.issues-section-label) {
+  color: #514840;
+  line-height: 1.8;
+}
+
+/* SEARCH AND FILTER */
+
+.issues-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.issues-toolbar input,
+.issues-toolbar select {
+  padding: 15px 18px;
+  border: 1px solid #c8b798;
+  background: #fffaf0;
+  color: #211b18;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.issues-toolbar input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.issues-toolbar select {
+  min-width: 240px;
+  max-width: 100%;
+}
+
+.issues-toolbar input:focus,
+.issues-toolbar select:focus {
+  outline: 2px solid #ad302c;
+  outline-offset: 2px;
+}
+
+.issues-count,
+.issues-status {
+  margin: 0 0 35px;
+  color: #665c50;
+  font-size: 0.9rem;
+}
+
+.issues-error {
+  color: #ad302c;
+}
+
+.issues-empty {
+  padding: 40px;
+  border: 1px solid #dfcfb3;
+}
+
+/* ISSUE CARDS */
+
+.issues-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.issue-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+  padding: 32px;
+  background: #fff8e9;
+  border: 1px solid #dfcfb3;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.issue-card:hover {
+  border-color: #ad302c;
+  transform: translateY(-4px);
+}
+
+.issue-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.issue-card-number {
+  color: #ad302c;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.5rem;
+}
+
+.issue-card-category {
+  color: #ad302c;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.issue-card h3 {
+  margin: 0 0 18px;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.issue-card-description {
+  margin: 0 0 25px;
+  color: #514840;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.issue-card-pathways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.issue-card-pathways span {
+  padding: 7px 10px;
+  border: 1px solid #ddc6aa;
+  color: #715447;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.issue-card-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid #dfcfb3;
+}
+
+.issue-card-count {
+  color: #74685b;
+  font-size: 0.8rem;
+}
+
+.issue-card-link {
+  color: #ad302c;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.issue-card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .issues-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .issues-hero {
+    padding: 65px 6%;
+  }
+
+  .issues-content {
+    padding: 60px 6% 90px;
+  }
+
+  .issues-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .issues-toolbar {
+    flex-direction: column;
+  }
+
+  .issues-toolbar input,
+  .issues-toolbar select {
+    width: 100%;
+    min-width: 0;
+    flex: none;
+  }
+
+  .issue-card {
+    min-height: 0;
+  }
+}

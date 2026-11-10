@@ -1,0 +1,344 @@
+
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { getEventById } from "../services/api";
+import "./EventDetails.css";
+
+export default function EventDetails() {
+  const { id } = useParams();
+
+  const [event, setEvent] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadEvent() {
+      try {
+        setLoading(true);
+        setError("");
+        setEvent(null);
+
+        const data = await getEventById(id);
+
+        if (active) {
+          setEvent(data);
+        }
+      } catch (err) {
+        if (active) {
+          setError(err.message);
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadEvent();
+
+    return () => {
+      active = false;
+    };
+  }, [id]);
+
+  // Loading state
+  if (loading) {
+    return (
+      <main className="event-details-page">
+        <section className="event-not-found">
+          <p role="status">
+            Loading historical event...
+          </p>
+        </section>
+      </main>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <main className="event-details-page">
+        <section className="event-not-found">
+          <h1>Unable to Load Event</h1>
+          <p role="alert">{error}</p>
+
+          <Link
+            to="/timeline"
+            className="event-back-link"
+          >
+            ← Back to Timeline
+          </Link>
+        </section>
+      </main>
+    );
+  }
+
+  // No matching published event
+  if (!event) {
+    return (
+      <main className="event-details-page">
+        <section className="event-not-found">
+          <h1>Event Not Found</h1>
+          <p>
+            This event does not exist or is not
+            currently published.
+          </p>
+
+          <Link
+            to="/timeline"
+            className="event-back-link"
+          >
+            ← Back to Timeline
+          </Link>
+        </section>
+      </main>
+    );
+  }
+
+  return (
+    <main className="event-details-page">
+
+      {/* EVENT HEADER */}
+      <section className="event-hero">
+        <Link
+          to="/timeline"
+          className="event-back-link"
+        >
+          ← Back to Timeline
+        </Link>
+
+        <div className="event-hero-content">
+
+          <p className="event-eyebrow">
+            {event.start_year ?? "DATE UNKNOWN"}
+            {" — "}
+            HISTORICAL ARCHIVE
+          </p>
+
+          <h1>{event.title}</h1>
+
+          {event.summary && (
+            <p className="event-hero-description">
+              {event.summary}
+            </p>
+          )}
+
+          <div className="event-meta">
+            <div>
+              <span className="event-meta-label">
+                DATE
+              </span>
+
+              <strong>
+                {event.exact_start_date
+                  ? new Date(
+                      event.exact_start_date
+                    ).toLocaleDateString("en-US", {
+                      timeZone: "UTC",
+                      month: "long",
+                      day: "numeric",
+                      year: "numeric",
+                    })
+                  : event.start_year ?? "Unknown"}
+              </strong>
+            </div>
+
+            {event.location_name && (
+              <div>
+                <span className="event-meta-label">
+                  LOCATION
+                </span>
+                <strong>{event.location_name}</strong>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* MAIN CONTENT */}
+      <section className="event-body">
+        <div className="event-main-content">
+
+          {/* Historical Context */}
+          <div className="event-section">
+            <p className="event-section-label">
+              THE HISTORICAL CONTEXT
+            </p>
+
+            <h2>Understanding the Event</h2>
+
+            <p className="event-body-text">
+              {event.description ||
+                event.summary ||
+                "Historical information is being prepared."}
+            </p>
+          </div>
+
+          {/* Pathways */}
+          <div className="event-section">
+            <p className="event-section-label">
+              HISTORICAL PATHWAYS
+            </p>
+
+            <h2>Related Pathways</h2>
+
+            {event.pathways?.length > 0 ? (
+              <div className="event-pathways">
+                {event.pathways.map((pathway) => (
+                  <span
+                    key={pathway.pathway_id}
+                    className="event-pathway-tag"
+                  >
+                    {pathway.title}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p>
+                No historical pathways have been
+                assigned to this event.
+              </p>
+            )}
+          </div>
+
+          {/* Historical Connections */}
+          <div className="event-section">
+            <p className="event-section-label">
+              CONNECTING HISTORY
+            </p>
+
+            <h2>Historical Connections</h2>
+
+            {event.connections?.length > 0 ? (
+              <div className="event-connections">
+                {event.connections.map(
+                  (connection, index) => (
+                    <article
+                      key={connection.connection_id ?? index}
+                      className="event-connection-card"
+                    >
+                      <span className="event-connection-type">
+                        {connection.relationship_type}
+                      </span>
+
+                      <h3>
+                        <Link
+                          to={`/events/${connection.related_event_id}`}
+                        >
+                          {connection.related_event_title}
+                        </Link>
+                      </h3>
+
+                      {connection.explanation && (
+                        <p>{connection.explanation}</p>
+                      )}
+
+                      <Link
+                        to={`/events/${connection.related_event_id}`}
+                        className="event-sidebar-link"
+                      >
+                        Explore Connected Event →
+                      </Link>
+                    </article>
+                  )
+                )}
+              </div>
+            ) : (
+              <p>
+                No connections have been published
+                for this event yet.
+              </p>
+            )}
+          </div>
+
+          {/* Sources */}
+          <div className="event-section event-sources">
+            <p className="event-section-label">
+              HISTORICAL REFERENCES
+            </p>
+
+            <h2>Sources & References</h2>
+
+            {event.sources?.length > 0 ? (
+              <ul className="event-source-list">
+                {event.sources.map((source) => (
+                  <li key={source.source_id}>
+                    {source.url ? (
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {source.title}
+                      </a>
+                    ) : (
+                      <strong>{source.title}</strong>
+                    )}
+
+                    {(source.author ||
+                      source.publisher ||
+                      source.publication_year) && (
+                      <p className="event-source-meta">
+                        {[
+                          source.author,
+                          source.publisher,
+                          source.publication_year
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="event-sources-empty">
+                No historical sources are currently
+                linked to this event.
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* SIDEBAR */}
+        <aside className="event-sidebar">
+          <div className="event-sidebar-card">
+            <p className="event-section-label">
+              EXPLORE FURTHER
+            </p>
+
+            <h3>Continue Exploring</h3>
+
+            <p>
+              Discover other events, movements,
+              and policies throughout Black history.
+            </p>
+
+            <Link
+              to="/timeline"
+              className="event-sidebar-link"
+            >
+              Explore Timeline →
+            </Link>
+          </div>
+        </aside>
+      </section>
+
+      {/* BOTTOM NAVIGATION */}
+      <nav
+        className="event-pagination"
+        aria-label="Event navigation"
+      >
+        <Link
+          to="/timeline"
+          className="event-pagination-link"
+        >
+          <span>← BACK TO TIMELINE</span>
+          <strong>Explore More History</strong>
+        </Link>
+      </nav>
+    </main>
+  );
+}

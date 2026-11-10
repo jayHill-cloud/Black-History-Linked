@@ -1,0 +1,397 @@
+
+/* =========================================
+   MODERN ISSUE DETAILS
+========================================= */
+
+.issue-detail-page {
+  min-height: 100vh;
+  background: #f4e7cc;
+  color: #211b18;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+}
+
+/* HERO */
+
+.issue-detail-hero {
+  padding: 55px 7% 85px;
+  border-bottom: 1px solid #d8c5a4;
+}
+
+.issue-detail-back {
+  display: inline-block;
+  color: #ad302c;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.issue-detail-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.issue-detail-hero-content {
+  max-width: 1100px;
+  padding-top: 75px;
+}
+
+.issue-detail-eyebrow,
+.issue-detail-label {
+  color: #ad302c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.issue-detail-hero h1 {
+  max-width: 1000px;
+  margin: 22px 0 30px;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(3.2rem, 6.5vw, 6.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.issue-detail-summary {
+  max-width: 760px;
+  color: #514840;
+  font-size: 1.2rem;
+  line-height: 1.85;
+}
+
+/* STATS */
+
+.issue-detail-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px 65px;
+  margin-top: 65px;
+  padding-top: 30px;
+  border-top: 1px solid #d8c5a4;
+}
+
+.issue-detail-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.issue-detail-stats span {
+  color: #8c7968;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.issue-detail-stats strong {
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 2rem;
+}
+
+/* MAIN LAYOUT */
+
+.issue-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+  gap: 80px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 100px 7% 120px;
+}
+
+.issue-detail-main {
+  min-width: 0;
+}
+
+.issue-detail-section {
+  margin-bottom: 85px;
+}
+
+.issue-detail-section h2 {
+  margin: 16px 0 24px;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(2rem, 3.3vw, 3.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.issue-detail-description {
+  color: #514840;
+  font-size: 1.1rem;
+  line-height: 1.95;
+  white-space: pre-line;
+}
+
+.issue-detail-section-intro {
+  max-width: 750px;
+  margin-bottom: 30px;
+  color: #514840;
+  line-height: 1.85;
+}
+
+.issue-detail-empty {
+  color: #74685b;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* HISTORICAL PATHWAYS */
+
+.issue-detail-pathways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.issue-detail-pathway {
+  padding: 20px 24px;
+  background: #fff8e9;
+  border: 1px solid #dfcfb3;
+}
+
+.issue-detail-pathway h3 {
+  margin: 0;
+  color: #ad302c;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.issue-detail-pathway p {
+  max-width: 450px;
+  margin-bottom: 0;
+  color: #514840;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+/* HISTORICAL CONNECTION CARDS */
+
+.issue-detail-connections {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.issue-detail-connection {
+  padding: 35px;
+  background: #fff8e9;
+  border: 1px solid #dfcfb3;
+  transition: border-color 0.2s ease;
+}
+
+.issue-detail-connection:hover {
+  border-color: #ad302c;
+}
+
+.issue-detail-connection-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.issue-detail-year {
+  color: #ad302c;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.issue-detail-relationship {
+  padding: 7px 10px;
+  border: 1px solid #ddc6aa;
+  color: #715447;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.issue-detail-connection h3 {
+  margin: 0 0 18px;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(1.6rem, 2.5vw, 2.3rem);
+  line-height: 1.2;
+}
+
+.issue-detail-connection h3 a {
+  color: #211b18;
+  text-decoration: none;
+}
+
+.issue-detail-connection h3 a:hover {
+  color: #ad302c;
+}
+
+.issue-detail-explanation {
+  color: #514840;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+/* SUPPORTING EVIDENCE */
+
+.issue-detail-evidence {
+  margin-top: 28px;
+  padding: 24px 0;
+  border-top: 1px solid #dfcfb3;
+}
+
+.issue-detail-evidence h4 {
+  margin: 0 0 17px;
+  color: #211b18;
+  font-size: 0.9rem;
+}
+
+.issue-detail-evidence ul,
+.issue-detail-sources {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.issue-detail-source {
+  margin-bottom: 22px;
+  padding-left: 5px;
+  line-height: 1.7;
+}
+
+.issue-detail-source a {
+  color: #ad302c;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.issue-detail-source a:hover {
+  color: #7f211e;
+}
+
+.issue-detail-source-meta {
+  margin: 6px 0;
+  color: #74685b;
+  font-size: 0.8rem;
+}
+
+.issue-detail-citation-note {
+  margin: 8px 0 0;
+  color: #514840;
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.issue-detail-event-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #ad302c;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.issue-detail-event-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* SIDEBAR */
+
+.issue-detail-sidebar {
+  align-self: start;
+}
+
+.issue-detail-sidebar-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 32px;
+  background: #fff8e9;
+  border: 1px solid #dfcfb3;
+}
+
+.issue-detail-sidebar-card h3 {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.9rem;
+  line-height: 1.25;
+}
+
+.issue-detail-sidebar-card p:not(.issue-detail-label) {
+  color: #514840;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.issue-detail-sidebar-card a {
+  color: #ad302c;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.issue-detail-sidebar-card a:hover {
+  text-decoration: underline;
+}
+
+/* LOADING / ERROR / NOT FOUND */
+
+.issue-detail-message {
+  min-height: 65vh;
+  padding: 120px 7%;
+}
+
+.issue-detail-message h1 {
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.issue-detail-message p {
+  max-width: 600px;
+  margin-bottom: 30px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+  .issue-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 70px 6%;
+  }
+
+  .issue-detail-hero {
+    padding: 45px 6% 65px;
+  }
+
+  .issue-detail-hero-content {
+    padding-top: 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .issue-detail-hero h1 {
+    font-size: 3rem;
+  }
+
+  .issue-detail-summary {
+    font-size: 1rem;
+  }
+
+  .issue-detail-stats {
+    gap: 30px;
+    margin-top: 40px;
+  }
+
+  .issue-detail-connection {
+    padding: 24px;
+  }
+
+  .issue-detail-pathway {
+    width: 100%;
+  }
+}

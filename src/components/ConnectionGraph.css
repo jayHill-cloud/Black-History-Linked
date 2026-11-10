@@ -1,0 +1,102 @@
+.connection-graph-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff8e9;
+  touch-action: none;
+}
+
+.graph-link {
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.graph-link-target {
+  pointer-events: stroke;
+}
+
+.graph-node-label {
+  fill: #211b18;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #fff8e9;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.graph-node:hover circle,
+.graph-node:focus-visible circle {
+  stroke: #d4a017;
+  stroke-width: 5px;
+}
+
+.graph-node:focus-visible {
+  outline: none;
+}
+
+
+/* =========================================
+   INTERACTIVE GRAPH HIGHLIGHTING
+========================================= */
+
+/* Smooth visual transitions */
+.graph-node {
+  transition: opacity 0.25s ease;
+}
+
+.graph-link {
+  transition:
+    opacity 0.25s ease,
+    stroke-width 0.25s ease;
+}
+
+/* Unrelated nodes fade into the background */
+.graph-node.is-dimmed {
+  opacity: 0.13;
+}
+
+/* Unrelated relationship lines fade */
+.graph-link.is-dimmed {
+  opacity: 0.08;
+}
+
+/* The currently selected node */
+.graph-node.is-selected circle {
+  stroke: #e0a800;
+  stroke-width: 6px;
+}
+
+/* Nodes directly connected to the selected node */
+.graph-node.is-connected circle {
+  stroke: #d4a017;
+  stroke-width: 4px;
+}
+
+/* Highlight documented relationships */
+.graph-link.is-highlighted {
+  opacity: 1;
+  stroke-width: 3px;
+}
+
+/* Hover state */
+.graph-node:hover circle {
+  stroke: #e0a800;
+  stroke-width: 5px;
+}
+
+/* Keyboard focus remains visible */
+.graph-node:focus-visible circle {
+  stroke: #e0a800;
+  stroke-width: 6px;
+}
+
+/* Users who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+  .graph-node,
+  .graph-link {
+    transition: none;
+  }
+}

@@ -1,0 +1,662 @@
+.connections-page {
+  min-height: 100vh;
+  background: #f4e7cc;
+  color: #211b18;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+}
+
+.connections-hero {
+  padding: 90px 7% 70px;
+  border-bottom: 1px solid #d8c5a4;
+}
+
+.connections-eyebrow,
+.connections-label {
+  color: #ad302c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.connections-hero h1 {
+  margin: 20px 0 25px;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.connections-hero h1 em {
+  color: #ad302c;
+  font-weight: 500;
+}
+
+.connections-hero > p:last-child {
+  max-width: 750px;
+  color: #514840;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.connections-content {
+  padding: 50px 5% 110px;
+}
+
+.connections-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 25px;
+  color: #715447;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.connections-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.connections-visualization {
+  min-width: 0;
+  border: 1px solid #dfcfb3;
+  background: #fff8e9;
+}
+
+.connections-graph-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #dfcfb3;
+}
+
+.connections-graph-header strong {
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.25rem;
+}
+
+.connections-graph-header span {
+  color: #74685b;
+  font-size: 0.75rem;
+}
+
+.connections-graph-container {
+  height: 650px;
+  overflow: hidden;
+}
+
+.connections-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 18px 22px;
+  border-top: 1px solid #dfcfb3;
+}
+
+.connections-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #514840;
+  font-size: 0.75rem;
+}
+
+.connections-legend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.legend-event {
+  background: #ad302c;
+}
+
+.legend-issue {
+  background: #211b18;
+}
+
+.connections-legend .legend-relationship {
+  width: 20px;
+  height: 2px;
+  border-radius: 0;
+  background: #b7a18e;
+}
+
+.connections-sidebar {
+  min-height: 350px;
+  padding: 30px;
+  background: #fff8e9;
+  border: 1px solid #dfcfb3;
+}
+
+.connections-sidebar h2 {
+  margin: 18px 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(1.7rem, 2.4vw, 2.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.connections-sidebar p {
+  color: #514840;
+  line-height: 1.8;
+  font-size: 0.9rem;
+  white-space: pre-line;
+}
+
+.connections-selected-year {
+  color: #ad302c !important;
+  font-weight: 700;
+}
+
+.connections-detail-link,
+.connections-related-links a {
+  display: inline-block;
+  color: #ad302c;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.connections-detail-link {
+  margin-top: 15px;
+}
+
+.connections-detail-link:hover,
+.connections-related-links a:hover {
+  text-decoration: underline;
+}
+
+.connections-linked-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 25px 0;
+  padding: 20px;
+  border-left: 3px solid #ad302c;
+  background: #f4e7cc;
+}
+
+.connections-linked-nodes strong {
+  font-size: 0.9rem;
+}
+
+.connections-linked-nodes span {
+  color: #ad302c;
+}
+
+.connections-relationship-type {
+  color: #ad302c !important;
+  font-size: 0.78rem !important;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.connections-related-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.connections-clear-button {
+  margin-top: 30px;
+  padding: 12px 18px;
+  border: 1px solid #ad302c;
+  background: transparent;
+  color: #ad302c;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.connections-clear-button:hover {
+  background: #ad302c;
+  color: #fff8e9;
+}
+
+.connections-error {
+  color: #ad302c;
+}
+
+@media (max-width: 950px) {
+  .connections-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .connections-graph-container {
+    height: 530px;
+  }
+}
+
+@media (max-width: 600px) {
+  .connections-hero {
+    padding: 65px 6%;
+  }
+
+  .connections-content {
+    padding: 35px 4% 80px;
+  }
+
+  .connections-graph-container {
+    height: 440px;
+  }
+
+  .connections-sidebar {
+    padding: 24px;
+  }
+}
+
+/* ===================================
+   HISTORICAL PATHWAY FILTERS
+=================================== */
+
+.connections-filters {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.connections-filters > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 370px);
+}
+
+.connections-filters label {
+  color: #ad302c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.connections-filters select {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid #c8b798;
+  background: #fff8e9;
+  color: #211b18;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.connections-filters select:focus-visible,
+.connections-reset-filter:focus-visible {
+  outline: 2px solid #ad302c;
+  outline-offset: 3px;
+}
+
+.connections-reset-filter {
+  padding: 14px 20px;
+  border: 1px solid #ad302c;
+  background: transparent;
+  color: #ad302c;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.connections-reset-filter:hover {
+  background: #ad302c;
+  color: #fff8e9;
+}
+
+.connections-empty {
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #dfcfb3;
+  color: #715447;
+  background: #fff8e9;
+}
+
+@media (max-width: 600px) {
+  .connections-filters {
+    align-items: stretch;
+  }
+
+  .connections-filters > div {
+    width: 100%;
+  }
+
+  .connections-reset-filter {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   GRAPH SEARCH AND CAMERA CONTROLS
+========================================= */
+
+.connections-tools {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.connections-search-area {
+  position: relative;
+  flex: 1;
+  min-width: 260px;
+  max-width: 550px;
+}
+
+.connections-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.connections-search-form label,
+.connections-zoom-controls > span {
+  color: #ad302c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.connections-search-input-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.connections-search-input-row input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 18px;
+  border: 1px solid #c8b798;
+  background: #fff8e9;
+  color: #211b18;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.connections-search-input-row button {
+  padding: 12px 18px;
+  border: 1px solid #ad302c;
+  background: #ad302c;
+  color: #fff8e9;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.connections-search-input-row button:hover {
+  background: #842421;
+}
+
+.connections-search-input-row input:focus-visible,
+.connections-tools button:focus-visible {
+  outline: 2px solid #e0a800;
+  outline-offset: 2px;
+}
+
+/* SEARCH SUGGESTIONS */
+
+.connections-search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: 330px;
+  overflow-y: auto;
+  background: #fff8e9;
+  border: 1px solid #c8b798;
+  box-shadow: 0 10px 25px rgba(33, 27, 24, 0.12);
+}
+
+.connections-search-results ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.connections-search-results li + li {
+  border-top: 1px solid #e7d9c3;
+}
+
+.connections-search-results li button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+  padding: 15px 18px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.connections-search-results li button:hover,
+.connections-search-results li button:focus-visible {
+  background: #f4e7cc;
+}
+
+.connections-result-title {
+  color: #211b18;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.connections-result-type {
+  color: #ad302c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.connections-no-results {
+  padding: 15px 18px;
+  margin: 0;
+  color: #74685b;
+  font-size: 0.9rem;
+}
+
+/* ZOOM BUTTONS */
+
+.connections-zoom-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.connections-zoom-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.connections-zoom-buttons button {
+  min-height: 47px;
+  padding: 10px 17px;
+  border: 1px solid #c8b798;
+  background: #fff8e9;
+  color: #211b18;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.connections-zoom-buttons button:hover {
+  border-color: #ad302c;
+  color: #ad302c;
+}
+
+.connections-zoom-buttons .connections-reset-view {
+  font-size: 0.85rem;
+  color: #ad302c;
+  border-color: #ad302c;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .connections-tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .connections-search-area {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .connections-zoom-buttons {
+    flex-wrap: wrap;
+  }
+
+  .connections-zoom-buttons button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connections-search-results,
+  .connections-zoom-buttons button {
+    transition: none;
+  }
+}
+
+/* =========================================
+   DIRECT HISTORICAL RELATIONSHIPS
+========================================= */
+
+.connections-node-relationships,
+.connections-evidence {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid #dfcfb3;
+}
+
+.connections-node-relationships h3,
+.connections-evidence h3 {
+  margin: 0 0 15px;
+  color: #211b18;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.connections-node-relationships ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.connections-node-relationships li + li {
+  border-top: 1px solid #dfcfb3;
+}
+
+.connections-node-relationships button {
+  display: block;
+  width: 100%;
+  padding: 13px 2px;
+  background: transparent;
+  border: 0;
+  color: #211b18;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.connections-node-relationships button:hover,
+.connections-node-relationships button:focus-visible {
+  color: #ad302c;
+  outline-offset: 3px;
+}
+
+.connections-node-relationships button span,
+.connections-node-relationships button small {
+  display: block;
+}
+
+.connections-node-relationships button span {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.connections-node-relationships button small {
+  margin-top: 5px;
+  color: #74685b;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-transform: capitalize;
+}
+
+/* =========================================
+   SOURCE EVIDENCE FOR SELECTED CONNECTIONS
+========================================= */
+
+.connections-evidence-list {
+  padding-left: 22px;
+  margin: 0;
+}
+
+.connections-evidence-list li {
+  margin-bottom: 17px;
+  overflow-wrap: anywhere;
+}
+
+.connections-evidence-list a {
+  color: #ad302c;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.connections-evidence-list a:hover {
+  color: #7f211e;
+}
+
+.connections-evidence-list strong {
+  color: #211b18;
+}
+
+.connections-sidebar .connections-evidence-meta {
+  margin: 4px 0 0;
+  color: #74685b;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.connections-sidebar .connections-evidence-note {
+  margin: 8px 0 0;
+  color: #514840;
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Keep longer evidence panels usable on smaller screens */
+
+@media (max-width: 600px) {
+  .connections-evidence-list {
+    padding-left: 18px;
+  }
+
+  .connections-node-relationships h3,
+  .connections-evidence h3 {
+    font-size: 1.15rem;
+  }
+}

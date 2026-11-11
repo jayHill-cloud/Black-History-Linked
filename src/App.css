@@ -11,8 +11,6 @@ h3 {
   letter-spacing: -0.04em;
 }
 
-
-
 /* ================================
    NAVIGATION
 ================================ */
@@ -46,7 +44,7 @@ h3 {
 
 .logo span {
   font-family: var(--font-heading);
-  color:#d62828;
+  color: #d62828;
 }
 
 .nav-links {
@@ -57,7 +55,7 @@ h3 {
 .nav-links a,
 .nav-search {
   font-family: var(--font-body);
-   text-transform: uppercase;
+  text-transform: uppercase;
   color: #71645a;
   text-decoration: none;
   font-size: 0.9rem;
@@ -75,7 +73,6 @@ h3 {
   border-radius: 4px;
 }
 
-
 /* ================================
    HERO
 ================================ */
@@ -85,13 +82,12 @@ h3 {
   display: flex;
   align-items: center;
 
-  background:
-    linear-gradient(
-      90deg,
-      rgba(15, 15, 15, 0.97) 0%,
-      rgba(15, 15, 15, 0.88) 55%,
-      rgba(15, 15, 15, 0.65) 100%
-    );
+  background: linear-gradient(
+    90deg,
+    rgba(15, 15, 15, 0.97) 0%,
+    rgba(15, 15, 15, 0.88) 55%,
+    rgba(15, 15, 15, 0.65) 100%
+  );
 
   color: #ffffff;
 }
@@ -172,7 +168,6 @@ h3 {
   color: #171717;
 }
 
-
 /* ================================
    INTRODUCTION
 ================================ */
@@ -209,7 +204,6 @@ h3 {
   color: #555555;
 }
 
-
 /* ================================
    EXPLORE CARDS
 ================================ */
@@ -230,8 +224,9 @@ h3 {
 
   min-height: 260px;
 
-  transition: transform 0.2s ease,
-              box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .explore-card:hover {
@@ -268,7 +263,6 @@ h3 {
 .explore-card a:hover {
   color: #d62828;
 }
-
 
 /* ================================
    CONNECTION SECTION
@@ -329,7 +323,6 @@ h3 {
   color: #bbbbbb;
 }
 
-
 /* ================================
    TIMELINE PREVIEW
 ================================ */
@@ -384,7 +377,6 @@ h3 {
   font-weight: 800;
 }
 
-
 /* ================================
    FOOTER
 ================================ */
@@ -412,13 +404,11 @@ h3 {
   align-self: center;
 }
 
-
 /* ================================
    MOBILE
 ================================ */
 
 @media (max-width: 800px) {
-
   .nav-container {
     padding: 18px 20px;
   }
@@ -473,5 +463,103 @@ h3 {
     padding: 50px 20px;
 
     flex-direction: column;
+  }
+}
+
+/* =========================================
+   DYNAMIC NAVBAR COLOR SWITCHING
+========================================= */
+
+/* DEFAULT: Dark navbar over cream backgrounds */
+
+.navbar {
+  background-color: #171717;
+  color: #f2e5cc;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Logo on dark navbar */
+
+.navbar .logo {
+  color: #f2e5cc;
+}
+
+/* Highlighted logo text */
+
+.navbar .logo span {
+  color: #ff6861;
+}
+
+/* Navigation links and search icon */
+
+.navbar .nav-links a,
+.navbar .nav-search {
+  color: #f2e5cc;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Search button border */
+
+.navbar .nav-search {
+  border: 1px solid currentColor;
+}
+
+/* Hover styling on dark navbar */
+
+.navbar .nav-links a:hover,
+.navbar .nav-search:hover {
+  color: #ff817a;
+}
+
+/* =========================================
+   LIGHT NAVBAR OVER DARK SECTIONS
+========================================= */
+
+.navbar.navbar--over-dark {
+  background-color: #f2e5cc;
+  color: #211b17;
+}
+
+/* Dark logo text on cream background */
+
+.navbar.navbar--over-dark .logo {
+  color: #211b17;
+}
+
+/* Red accent stays consistent */
+
+.navbar.navbar--over-dark .logo span {
+  color: #ad302c;
+}
+
+/* Dark navigation links */
+
+.navbar.navbar--over-dark .nav-links a,
+.navbar.navbar--over-dark .nav-search {
+  color: #4b4037;
+}
+
+/* Hover styling on cream navbar */
+
+.navbar.navbar--over-dark .nav-links a:hover,
+.navbar.navbar--over-dark .nav-search:hover {
+  color: #ad302c;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar .nav-links a,
+  .navbar .nav-search {
+    transition: none;
   }
 }

@@ -563,3 +563,33 @@ h3 {
     transition: none;
   }
 }
+
+/* =========================================
+   NAVBAR SCROLL HEIGHT ANIMATION
+========================================= */
+
+/* Smoothly animate the navbar's padding */
+.navbar .nav-container {
+  transition: padding 0.3s ease;
+}
+
+/* Compact navbar after scrolling */
+.navbar.navbar--compact .nav-container {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* Smaller adjustment on mobile devices */
+@media (max-width: 800px) {
+  .navbar.navbar--compact .nav-container {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .navbar .nav-container {
+    transition: none;
+  }
+}

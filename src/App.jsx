@@ -56,6 +56,12 @@ function NavbarTheme() {
       // Cream navbar over dark content.
       // Black navbar over everything else.
       navbar.classList.toggle("navbar--over-dark", isOverDarkSection);
+
+      // Shrink the navbar after scrolling 40 pixels.
+      // Restore its full height at the top of the page.
+      const shouldCompact = window.scrollY > 40;
+
+      navbar.classList.toggle("navbar--compact", shouldCompact);
     }
 
     // Prevent excessive calculations while scrolling.

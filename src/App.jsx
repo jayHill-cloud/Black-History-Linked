@@ -1,6 +1,7 @@
 import { useEffect } from "react";
-import { Routes, Route, Link, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 
+import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Timeline from "./pages/Timeline";
 import EventDetails from "./pages/EventDetails";
@@ -103,56 +104,23 @@ function App() {
       <ScrollToSection />
       <NavbarTheme />
 
-      {/* Navigation */}
-      <header className="navbar">
-        <div className="nav-container">
-          <Link to="/" className="logo">
-            Black History <span>Linked</span>
-          </Link>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-          <nav className="nav-links">
-            <Link to="/timeline">Timeline</Link>
-            <Link to="/issues">Modern Issues</Link>
-            <Link to="/connections">Connections</Link>
-            <Link to="/#explore">Explore</Link>
-            <Link to="/#about">About</Link>
-          </nav>
-
-          {/* Search icon */}
-          <Link
-            to="/timeline"
-            className="nav-search"
-            aria-label="Search historical events"
-            title="Search historical events"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="26"
-              height="26"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.35-4.35" />
-            </svg>
-          </Link>
-        </div>
-      </header>
+      <Navbar />
 
       {/* Website Pages */}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/timeline" element={<Timeline />} />
-        <Route path="/events/:id" element={<EventDetails />} />
-        <Route path="/issues" element={<Issues />} />
-        <Route path="/issues/:id" element={<IssueDetails />} />
-        <Route path="/connections" element={<Connections />} />
-      </Routes>
+      <div id="main-content" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/timeline" element={<Timeline />} />
+          <Route path="/events/:id" element={<EventDetails />} />
+          <Route path="/issues" element={<Issues />} />
+          <Route path="/issues/:id" element={<IssueDetails />} />
+          <Route path="/connections" element={<Connections />} />
+        </Routes>
+      </div>
 
       {/* Footer */}
       <footer className="footer" id="about">

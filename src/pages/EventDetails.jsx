@@ -2,7 +2,19 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getEventById } from "../services/api";
+import ResearchStatus from "../components/ResearchStatus";
 import "./EventDetails.css";
+
+function safeCitationUrl(url) {
+  if (typeof url !== "string") return null;
+  try {
+    const parsed = new URL(url);
+    return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : null;
+  } catch {
+    return null;
+  }
+}
+
 
 export default function EventDetails() {
   const { id } = useParams();
@@ -183,6 +195,10 @@ export default function EventDetails() {
             </p>
 
             <h2>Related Pathways</h2>
+            <p>
+              These are thematic groupings selected by this project. They are
+              not independent historical certifications. <Link to="/research-methodology">How pathways are defined</Link>
+            </p>
 
             {event.pathways?.length > 0 ? (
               <div className="event-pathways">
@@ -235,6 +251,37 @@ export default function EventDetails() {
                         <p>{connection.explanation}</p>
                       )}
 
+                      <ResearchStatus
+                        sources={connection.sources}
+                        subject="historical relationship"
+                        compact
+                      />
+
+                      {connection.sources?.length > 0 && (
+                        <div className="event-connection-evidence">
+                          <h4>Sources for this relationship</h4>
+                          <ul className="event-source-list">
+                            {connection.sources.map((source) => {
+                              const url = safeCitationUrl(source.url);
+                              return (
+                                <li key={source.source_id}>
+                                  {url ? (
+                                    <a href={url} target="_blank" rel="noopener noreferrer">
+                                      {source.title} <span aria-hidden="true">↗</span>
+                                    </a>
+                                  ) : (
+                                    <strong>{source.title}</strong>
+                                  )}
+                                  {source.citation_note && (
+                                    <p className="event-source-meta">{source.citation_note}</p>
+                                  )}
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      )}
+
                       <Link
                         to={`/events/${connection.related_event_id}`}
                         className="event-sidebar-link"
@@ -253,6 +300,9 @@ export default function EventDetails() {
             )}
           </div>
 
+          {/* Research status reflects citations in this database, not expert approval. */}
+          <ResearchStatus sources={event.sources} subject="historical event" />
+
           {/* Sources */}
           <div className="event-section event-sources">
             <p className="event-section-label">
@@ -265,9 +315,9 @@ export default function EventDetails() {
               <ul className="event-source-list">
                 {event.sources.map((source) => (
                   <li key={source.source_id}>
-                    {source.url ? (
+                    {safeCitationUrl(source.url) ? (
                       <a
-                        href={source.url}
+                        href={safeCitationUrl(source.url)}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -289,6 +339,9 @@ export default function EventDetails() {
                           .filter(Boolean)
                           .join(" · ")}
                       </p>
+                    )}
+                    {source.citation_note && (
+                      <p className="event-source-meta">{source.citation_note}</p>
                     )}
                   </li>
                 ))}

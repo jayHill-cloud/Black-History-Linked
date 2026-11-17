@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Link, Routes, Route, useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -8,6 +8,7 @@ import EventDetails from "./pages/EventDetails";
 import Issues from "./pages/Issues";
 import IssueDetails from "./pages/IssueDetails";
 import Connections from "./pages/Connections";
+import ResearchMethodology from "./pages/ResearchMethodology";
 import "./App.css";
 
 // Scroll to homepage sections when navigating from another page
@@ -119,6 +120,7 @@ function App() {
           <Route path="/issues" element={<Issues />} />
           <Route path="/issues/:id" element={<IssueDetails />} />
           <Route path="/connections" element={<Connections />} />
+          <Route path="/research-methodology" element={<ResearchMethodology />} />
         </Routes>
       </div>
 
@@ -129,7 +131,10 @@ function App() {
           <p>Connecting history, context, and the present.</p>
         </div>
 
-        <p className="copyright"></p>
+        <div className="footer-research">
+          <Link to="/research-methodology">Research &amp; Methodology →</Link>
+          <p className="copyright">Research transparency matters.</p>
+        </div>
       </footer>
     </div>
   );

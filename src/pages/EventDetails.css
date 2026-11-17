@@ -423,3 +423,8 @@
     font-size: 1.4rem;
   }
 }
+
+/* Relation-specific evidence introduced in the research transparency phase */
+.event-connection-evidence { margin: 20px 0; min-width: 0; }
+.event-connection-evidence h4 { margin: 0 0 10px; font-size: .9rem; }
+.event-connection-evidence a { overflow-wrap: anywhere; }

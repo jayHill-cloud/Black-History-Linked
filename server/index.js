@@ -94,7 +94,7 @@ app.get("/api/events/:id", async (req, res) => {
       `
       SELECT s.source_id, s.title, s.author,
              s.publisher, s.publication_year,
-             s.source_type, s.url
+             s.source_type, s.url, es.citation_note
       FROM sources s
       JOIN event_sources es
         ON es.source_id = s.source_id
@@ -113,6 +113,21 @@ app.get("/api/events/:id", async (req, res) => {
         ec.to_event_id,
         ec.relationship_type,
         ec.explanation,
+        COALESCE((
+          SELECT json_agg(json_build_object(
+            'source_id', s.source_id,
+            'title', s.title,
+            'author', s.author,
+            'publisher', s.publisher,
+            'publication_year', s.publication_year,
+            'source_type', s.source_type,
+            'url', s.url,
+            'citation_note', cs.citation_note
+          ) ORDER BY s.title)
+          FROM connection_sources cs
+          JOIN sources s ON s.source_id = cs.source_id
+          WHERE cs.connection_id = ec.connection_id
+        ), '[]'::json) AS sources,
         e.event_id AS related_event_id,
         e.title AS related_event_title,
         e.start_year AS related_event_year

@@ -74,6 +74,9 @@ function Navbar() {
           <NavLink to="/connections" onClick={closeMenu}>
             Connections
           </NavLink>
+          <NavLink to="/research-methodology" onClick={closeMenu}>
+            Research
+          </NavLink>
           <Link to="/#explore" onClick={closeMenu}>
             Explore
           </Link>

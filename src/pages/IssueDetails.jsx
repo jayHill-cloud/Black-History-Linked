@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getIssueById } from "../services/api";
+import ResearchStatus from "../components/ResearchStatus";
 import "./IssueDetails.css";
 
 // Only allow regular web URLs for external sources.
@@ -279,7 +280,7 @@ export default function IssueDetails() {
             <h2>Connected Historical Events</h2>
 
             <p className="issue-detail-section-intro">
-              Explore documented relationships between
+              Explore proposed relationships between
               historical developments and this modern issue.
               These connections help explain contributing
               factors without assuming any single event
@@ -329,6 +330,12 @@ export default function IssueDetails() {
                         </p>
                       )}
 
+                      <ResearchStatus
+                        sources={connectionSources}
+                        subject="historical relationship"
+                        compact
+                      />
+
                       {/* Evidence for this specific connection */}
                       <div className="issue-detail-evidence">
                         <h4>
@@ -370,6 +377,9 @@ export default function IssueDetails() {
               </p>
             )}
           </section>
+
+          {/* Citations are tracked separately from independent review. */}
+          <ResearchStatus sources={sources} subject="modern issue" />
 
           {/* Sources supporting the modern issue */}
           <section className="issue-detail-section">

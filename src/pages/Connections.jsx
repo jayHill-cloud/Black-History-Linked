@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import ConnectionGraph from "../components/ConnectionGraph";
+import ResearchStatus from "../components/ResearchStatus";
 import { getGraph } from "../services/api";
 import "./Connections.css";
 
@@ -278,8 +279,8 @@ export default function Connections() {
         </h1>
 
         <p>
-          Explore documented relationships between Black historical events and
-          modern societal issues. Select a node or relationship to learn more.
+          Explore historical relationships and the research available for each
+          connection. Select a node or relationship to learn more.
         </p>
       </header>
 
@@ -492,7 +493,7 @@ export default function Connections() {
 
                   <span>
                     <i className="legend-relationship" />
-                    Documented Relationship
+                    Historical Relationship
                   </span>
                 </div>
               </div>
@@ -577,7 +578,7 @@ export default function Connections() {
                                   <small>
                                     {(
                                       link.relationship_type ||
-                                      "documented relationship"
+                                      "historical relationship"
                                     ).replaceAll("_", " ")}
                                     {" · "}
                                     {sourceCount}{" "}
@@ -607,7 +608,7 @@ export default function Connections() {
                 {/* RELATIONSHIP SELECTED */}
                 {selected?.kind === "connection" && (
                   <div>
-                    <p className="connections-label">DOCUMENTED RELATIONSHIP</p>
+                    <p className="connections-label">HISTORICAL RELATIONSHIP</p>
 
                     <h2>Historical Connection</h2>
 
@@ -630,7 +631,13 @@ export default function Connections() {
                         "No explanation is currently available."}
                     </p>
 
-                    {/* NEW: SOURCES FOR THIS RELATIONSHIP */}
+                    <ResearchStatus
+                      sources={selected.sources}
+                      subject="historical relationship"
+                      compact
+                    />
+
+                    {/* SOURCES FOR THIS RELATIONSHIP */}
                     <ConnectionEvidence sources={selected.sources} />
 
                     <div className="connections-related-links">

@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import DatabaseStatus from "../components/DatabaseStatus";
 import "./Home.css";
 
 function Home() {
@@ -30,8 +29,6 @@ function Home() {
           </div>
         </div>
       </section>
-
-      <DatabaseStatus />
 
       <section className="intro" id="explore" aria-labelledby="explore-heading">
         <p className="section-label">EXPLORE THE STORY</p>

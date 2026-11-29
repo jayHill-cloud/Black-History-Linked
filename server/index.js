@@ -3,9 +3,13 @@ const pool = require("./db");
 const path = require("path");
 
 const app = express();
-app.use(express.json());
+// Render normally places this app behind one trusted reverse proxy.
+// Needed for the best-effort per-IP submission limit; revisit if hosting changes.
+if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
+app.use(express.json({ limit: "16kb" }));
 const issuesRouter = require("./routes/issues");
 const graphRouter = require("./routes/graph");
+const researchSubmissionsRouter = require("./routes/researchSubmissions");
 
 // This tests both the database connection and the events table.
 app.get("/api/health", async (req, res) => {
@@ -192,6 +196,7 @@ app.get("/api/sources", async (req, res) => {
 
 app.use("/api/issues", issuesRouter);
 app.use("/api/graph", graphRouter);
+app.use("/api", researchSubmissionsRouter);
 
 // ==========================================
 // SERVE THE REACT WEBSITE IN PRODUCTION

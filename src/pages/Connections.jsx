@@ -641,6 +641,9 @@ export default function Connections() {
                     <ConnectionEvidence sources={selected.sources} />
 
                     <div className="connections-related-links">
+                      <Link to={`/contribute?about=${selected.id?.startsWith("event-link-") ? "event_connection" : "issue_connection"}&id=${Number(selected.id?.split("-").at(-1))}`}>
+                        Suggest research or a correction for this connection →
+                      </Link>
                       {[selected.sourceNode, selected.targetNode]
                         .filter(Boolean)
                         .map((node) => (

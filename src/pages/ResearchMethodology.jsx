@@ -118,14 +118,16 @@ export default function ResearchMethodology() {
             <p>
               Historical interpretations can change as new sources emerge
               or earlier interpretations are reconsidered. A moderated
-              research-submission and corrections process is planned, but is
-              not yet available on the site. Proposed updates should be
-              evaluated before publication rather than appearing automatically.
+              research-submission and corrections process is now available.
+              Visitors may propose sources, corrections, and relationships.
+              Suggestions enter a private editorial queue and do not change
+              public historical records automatically.
             </p>
             <p>
-              In the meantime, visitors can inspect the sources available on
-              individual entries and compare the project's explanations with
-              the underlying scholarship.
+              An accepted submission means it has been selected for editorial
+              follow-up, not independently verified by a historian. Visitors
+              can also inspect sources attached to individual entries and
+              compare explanations with the underlying scholarship.
             </p>
           </section>
         </div>
@@ -138,6 +140,12 @@ export default function ResearchMethodology() {
             <Link to="/timeline">Historical Timeline <span aria-hidden="true">→</span></Link>
             <Link to="/issues">Modern Issues <span aria-hidden="true">→</span></Link>
             <Link to="/connections">Connections Graph <span aria-hidden="true">→</span></Link>
+          </div>
+          <div className="methodology-aside-card">
+            <p className="methodology-section-label">CONTRIBUTE TO THE RESEARCH</p>
+            <h2>Suggest an improvement</h2>
+            <p>Share a source, correction, or historical relationship for private editorial review.</p>
+            <Link to="/contribute">Contribute research or suggest a correction <span aria-hidden="true">→</span></Link>
           </div>
           <div className="methodology-aside-card methodology-aside-card--references">
             <p className="methodology-section-label">PROFESSIONAL GUIDANCE</p>

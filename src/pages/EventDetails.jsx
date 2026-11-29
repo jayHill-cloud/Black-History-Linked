@@ -353,6 +353,13 @@ export default function EventDetails() {
               </p>
             )}
           </div>
+          <section className="event-section" aria-label="Suggest a change">
+            <h2>Help strengthen this historical entry</h2>
+            <p>Have another source or see something that needs correction?</p>
+            <Link to={`/contribute?about=event&id=${event.event_id}`} className="event-sidebar-link">
+              Suggest a source or correction →
+            </Link>
+          </section>
         </div>
 
         {/* SIDEBAR */}

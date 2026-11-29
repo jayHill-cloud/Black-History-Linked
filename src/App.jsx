@@ -9,6 +9,8 @@ import Issues from "./pages/Issues";
 import IssueDetails from "./pages/IssueDetails";
 import Connections from "./pages/Connections";
 import ResearchMethodology from "./pages/ResearchMethodology";
+import ContributeResearch from "./pages/ContributeResearch";
+import ReviewSubmissions from "./pages/ReviewSubmissions";
 import "./App.css";
 
 // Scroll to homepage sections when navigating from another page
@@ -121,6 +123,8 @@ function App() {
           <Route path="/issues/:id" element={<IssueDetails />} />
           <Route path="/connections" element={<Connections />} />
           <Route path="/research-methodology" element={<ResearchMethodology />} />
+          <Route path="/contribute" element={<ContributeResearch />} />
+          <Route path="/admin/research-submissions" element={<ReviewSubmissions />} />
         </Routes>
       </div>
 
@@ -133,6 +137,7 @@ function App() {
 
         <div className="footer-research">
           <Link to="/research-methodology">Research &amp; Methodology →</Link>
+          <Link to="/contribute">Contribute research or suggest a correction →</Link>
           <p className="copyright">Research transparency matters.</p>
         </div>
       </footer>

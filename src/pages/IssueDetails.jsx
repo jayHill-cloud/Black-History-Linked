@@ -410,6 +410,13 @@ export default function IssueDetails() {
               </p>
             )}
           </section>
+          <section className="issue-detail-section" aria-label="Suggest a change">
+            <h2>Help strengthen this modern issue</h2>
+            <p>Have another source or see something that needs correction?</p>
+            <Link to={`/contribute?about=issue&id=${issue.issue_id}`}>
+              Suggest a source or correction →
+            </Link>
+          </section>
         </div>
 
         {/* SIDEBAR */}

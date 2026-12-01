@@ -428,3 +428,35 @@
 .event-connection-evidence { margin: 20px 0; min-width: 0; }
 .event-connection-evidence h4 { margin: 0 0 10px; font-size: .9rem; }
 .event-connection-evidence a { overflow-wrap: anywhere; }
+
+/* Step 5: responsive detail view, touch targets, and readable research links. */
+.event-details-page, .event-hero, .event-body, .event-connection-card { min-width: 0; }
+.event-hero h1, .event-section h2, .event-connection-card h3 { overflow-wrap: anywhere; }
+.event-body-text { white-space: pre-line; overflow-wrap: anywhere; }
+.event-pathways { list-style: none; padding-left: 0; }
+.event-source-list li { overflow-wrap: anywhere; }
+.event-meta-label { color: #715447; }
+.event-source-meta { color: #62554a; }
+.event-back-link, .event-sidebar-link, .event-pagination-link {
+  display: inline-flex; flex-direction: column; justify-content: center; min-height: 44px;
+}
+.event-source-list a:focus-visible, .event-back-link:focus-visible,
+.event-pagination-link:focus-visible, .event-sidebar-link:focus-visible {
+  outline: 3px solid #ad302c; outline-offset: 4px;
+}
+@media (max-width: 600px) {
+  .event-hero { padding: 28px 6% 45px; }
+  .event-hero-content { padding-top: 36px; }
+  .event-hero h1 { font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1.13; }
+  .event-body { padding: 45px 6% 65px; gap: 12px; }
+  .event-section { margin-bottom: 48px; }
+  .event-section h2 { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+  .event-body-text { font-size: 1rem; line-height: 1.8; }
+  .event-meta { margin-top: 28px; }
+  .event-sidebar-card, .event-connection-card { padding: 20px; }
+  .event-pathway-tag { max-width: 100%; overflow-wrap: anywhere; }
+  .event-pagination-link { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-back-link, .event-connection-card { transition: none; }
+}

@@ -100,3 +100,9 @@
     transition: none;
   }
 }
+
+/* Allow touch gestures only while the page's touch-interaction mode is active. */
+.connection-graph-svg { user-select: none; -webkit-user-select: none; }
+@media (prefers-reduced-motion: reduce) {
+  .graph-node, .graph-link, .connection-graph-svg { transition: none !important; }
+}

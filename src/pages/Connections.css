@@ -660,3 +660,120 @@
     font-size: 1.15rem;
   }
 }
+
+/* Step 6 — accessible controls and list alternative to the SVG graph. */
+.connections-page, .connections-content, .connections-layout,
+.connections-visualization, .connections-sidebar { min-width: 0; }
+.connections-hero h1, .connections-sidebar h2, .connections-linked-nodes strong {
+  overflow-wrap: anywhere;
+}
+.connections-search-area input, .connections-filters select { min-height: 44px; }
+.connections-zoom-buttons button, .connections-pan-buttons button,
+.connections-touch-controls button, .connections-view-selection,
+.connections-accessible-browser summary { min-height: 44px; }
+.connections-zoom-buttons { flex-wrap: wrap; }
+.connections-pan-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.connections-pan-buttons button {
+  min-width: 44px; padding: 9px 14px;
+  font: 700 1.1rem var(--font-body, sans-serif);
+  color: #211b18; background: #fff8e9; border: 1px solid #bda688;
+  cursor: pointer;
+}
+.connections-pan-buttons button:hover { border-color: #ad302c; }
+.connections-graph-container { position: relative; }
+.connections-touch-controls { display: none; }
+.connections-view-selection {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 12px 18px; padding: 10px 16px; border: 1px solid #ad302c;
+  background: #ad302c; color: #fff8e9; font: 700 .9rem var(--font-body, sans-serif);
+  cursor: pointer;
+}
+.connections-view-selection:hover { background: #83221e; }
+.connections-sidebar:focus { outline: none; }
+.connections-sidebar:focus-visible { outline: 3px solid #ad302c; outline-offset: 4px; }
+.connections-accessible-browser {
+  margin: 0; padding: 0;
+  border-top: 1px solid #dfcfb3;
+  background: #fff8e9;
+}
+.connections-accessible-browser summary {
+  padding: 16px 22px; color: #872521; font-weight: 700;
+  cursor: pointer; line-height: 1.6;
+}
+.connections-accessible-browser summary:hover { background: #f4e7cc; }
+.connections-accessible-content { padding: 10px 22px 25px; min-width: 0; }
+.connections-accessible-content > label { display: block; font-weight: 700; margin-bottom: 10px; }
+.connections-accessible-content input {
+  width: 100%; max-width: 550px; min-width: 0; min-height: 44px;
+  padding: 11px 14px; border: 1px solid #bda688;
+  background: #fff; color: #211b18; font-size: 1rem;
+}
+.connections-accessible-content h3 {
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(1.15rem, 3vw, 1.45rem); margin: 22px 0 6px;
+}
+.connections-accessible-content p { line-height: 1.7; color: #514840; }
+.connections-accessible-list {
+  list-style: none; padding: 0; margin: 12px 0;
+  max-height: 340px; overflow-y: auto;
+  border: 1px solid #dfcfb3;
+}
+.connections-accessible-list li + li { border-top: 1px solid #e6d8c0; }
+.connections-accessible-list button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  min-height: 44px; width: 100%; padding: 12px 15px;
+  border: none; background: #fff8e9; color: #211b18;
+  text-align: left; cursor: pointer;
+  font: inherit;
+}
+.connections-accessible-list button:hover, .connections-accessible-list button[aria-pressed="true"] {
+  background: #ead6bf;
+}
+.connections-accessible-list strong { overflow-wrap: anywhere; }
+.connections-accessible-list small { font-size: .8rem; color: #715447; text-transform: capitalize; }
+.connections-pan-buttons button:focus-visible,
+.connections-touch-controls button:focus-visible,
+.connections-view-selection:focus-visible,
+.connections-accessible-browser :focus-visible,
+.connections-clear-button:focus-visible {
+  outline: 3px solid #ad302c; outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .connections-hero { padding: 48px 6% 44px; }
+  .connections-hero h1 { font-size: clamp(2.2rem, 9vw, 3.7rem); }
+  .connections-tools { gap: 18px; }
+  .connections-zoom-controls, .connections-pan-buttons { width: 100%; }
+  .connections-pan-buttons button { flex: 1; }
+  .connections-graph-header { padding: 14px 16px; }
+  .connections-accessible-content { padding: 8px 16px 20px; }
+  .connections-accessible-browser summary { padding: 15px 16px; }
+  .connections-sidebar { scroll-margin-top: 100px; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .connections-touch-controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 15px;
+    padding: 12px 16px; border-bottom: 1px solid #dfcfb3;
+  }
+  .connections-touch-controls button {
+    padding: 9px 14px; border: 1px solid #ad302c;
+    background: #ad302c; color: #fff8e9; font-weight: 700;
+    cursor: pointer;
+  }
+  .connections-touch-controls p { margin: 0; font-size: .82rem; line-height: 1.6; color: #514840; }
+  /* Let visitors scroll the page until they explicitly opt into graph gestures. */
+  .connections-graph-container:not(.is-touch-enabled) .connection-graph-svg {
+    pointer-events: none;
+    touch-action: pan-y;
+  }
+  .connections-graph-container.is-touch-enabled .connection-graph-svg {
+    pointer-events: auto;
+    touch-action: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .connections-accessible-browser *, .connections-view-selection,
+  .connections-zoom-buttons button, .connections-pan-buttons button {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}

@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { getEvents } from "../services/api";
 import "./Timeline.css";
 
 export default function Timeline() {
+  const [searchParams] = useSearchParams();
   const [events, setEvents] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState(() => searchParams.get("q") ?? "");
   const [startYear, setStartYear] = useState("");
   const [endYear, setEndYear] = useState("");
   const [loading, setLoading] = useState(true);
@@ -120,7 +121,7 @@ export default function Timeline() {
         <div className="timeline-toolbar">
           <div className="timeline-toolbar-heading">
             <p className="timeline-section-label">HISTORICAL ARCHIVE</p>
-            <h2 id="timeline-events-heading">Explore Events</h2>
+            <h2 id="timeline-events-heading" tabIndex={-1}>Explore Events</h2>
           </div>
 
           <form

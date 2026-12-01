@@ -44,6 +44,10 @@ function Home() {
           understand how the past relates to issues in the present.
         </p>
 
+        <Link to="/about" className="about-project-link">
+          Why I created Black History Linked <span aria-hidden="true">→</span>
+        </Link>
+
         <div className="explore-grid">
           <article className="explore-card">
             <div className="card-number" aria-hidden="true">

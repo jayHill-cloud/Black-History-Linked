@@ -260,3 +260,78 @@
     min-height: 0;
   }
 }
+
+
+/* Accessible filters, scalable cards and layout adjustments for Step 4. */
+.issues-toolbar { align-items: end; }
+.issues-filter { display: flex; flex-direction: column; min-width: 0; gap: 8px; }
+.issues-filter--search { flex: 1 1 290px; }
+.issues-filter--pathway { flex: 0 1 290px; }
+.issues-filter label { color: #4e4439; font-size: .9rem; font-weight: 700; }
+.issues-toolbar input, .issues-toolbar select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  font-size: 1rem;
+}
+.issues-clear {
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 1px solid #8e2824;
+  background: transparent;
+  color: #8e2824;
+  font-size: .95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.issues-clear:hover { background: #fff8e9; }
+.issues-grid { list-style: none; padding: 0; margin: 0; }
+.issue-card { min-width: 0; padding: 0; }
+.issue-card-article { display: flex; flex: 1; }
+.issue-card-hit-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
+  color: inherit;
+  text-decoration: none;
+}
+.issue-card-hit-area:hover { color: inherit; }
+.issue-card-hit-area h3 { overflow-wrap: anywhere; }
+.issue-card-pathways { padding: 0; list-style: none; }
+.issue-card-pathways li {
+  padding: 7px 10px;
+  border: 1px solid #ddc6aa;
+  color: #715447;
+  font-size: .75rem;
+  font-weight: 600;
+}
+.issue-card-action {
+  color: #8e2824;
+  font-size: .95rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.issue-card-hit-area:focus-visible, .issues-clear:focus-visible,
+.issues-toolbar input:focus-visible, .issues-toolbar select:focus-visible {
+  outline: 3px solid #8e2824;
+  outline-offset: 3px;
+}
+.issue-card:focus-within { border-color: #8e2824; }
+@media (max-width: 700px) {
+  .issues-filter, .issues-filter--search, .issues-filter--pathway { width: 100%; flex: auto; }
+  .issues-clear { width: 100%; }
+  .issue-card-hit-area { padding: 26px; }
+  .issues-empty { padding: 28px 20px; }
+  .issues-hero h1 { font-size: clamp(2.6rem, 10vw, 4rem); overflow-wrap: anywhere; }
+}
+@media (max-width: 380px) {
+  .issue-card-hit-area { padding: 22px; }
+  .issue-card-top { margin-bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .issue-card { transition: none; }
+  .issue-card:hover { transform: none; }
+}

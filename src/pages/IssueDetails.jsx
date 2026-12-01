@@ -33,7 +33,7 @@ function SourceReference({ source }) {
           rel="noopener noreferrer"
         >
           {source.title}
-          <span aria-hidden="true"> ↗</span>
+          <span aria-hidden="true"> ↗</span><span className="visually-hidden"> (opens in a new tab)</span>
         </a>
       ) : (
         <strong>{source.title}</strong>
@@ -197,22 +197,22 @@ export default function IssueDetails() {
             </p>
           )}
 
-          <div className="issue-detail-stats">
+          <dl className="issue-detail-stats" aria-label="Issue research summary">
             <div>
-              <span>HISTORICAL PATHWAYS</span>
-              <strong>{pathways.length}</strong>
+              <dt>HISTORICAL PATHWAYS</dt>
+              <dd>{pathways.length}</dd>
             </div>
 
             <div>
-              <span>CONNECTED EVENTS</span>
-              <strong>{connectedEvents.length}</strong>
+              <dt>CONNECTED EVENTS</dt>
+              <dd>{connectedEvents.length}</dd>
             </div>
 
             <div>
-              <span>ISSUE SOURCES</span>
-              <strong>{sources.length}</strong>
+              <dt>ISSUE SOURCES</dt>
+              <dd>{sources.length}</dd>
             </div>
-          </div>
+          </dl>
         </div>
       </section>
 
@@ -249,20 +249,17 @@ export default function IssueDetails() {
             </p>
 
             {pathways.length > 0 ? (
-              <div className="issue-detail-pathways">
+              <ul className="issue-detail-pathways" aria-label="Related historical pathways">
                 {pathways.map((pathway) => (
-                  <div
-                    className="issue-detail-pathway"
-                    key={pathway.pathway_id}
-                  >
+                  <li className="issue-detail-pathway" key={pathway.pathway_id}>
                     <h3>{pathway.title}</h3>
 
                     {pathway.description && (
                       <p>{pathway.description}</p>
                     )}
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             ) : (
               <p className="issue-detail-empty">
                 No historical pathways have been
@@ -288,7 +285,7 @@ export default function IssueDetails() {
             </p>
 
             {connectedEvents.length > 0 ? (
-              <div className="issue-detail-connections">
+              <div className="issue-detail-connections" role="list" aria-label="Connected historical events">
                 {connectedEvents.map((connection) => {
                   const connectionSources =
                     Array.isArray(connection.sources)
@@ -299,6 +296,7 @@ export default function IssueDetails() {
                     <article
                       className="issue-detail-connection"
                       key={connection.connection_id}
+                      role="listitem"
                     >
                       <div className="issue-detail-connection-top">
                         <span className="issue-detail-year">
@@ -317,11 +315,7 @@ export default function IssueDetails() {
                       </div>
 
                       <h3>
-                        <Link
-                          to={`/events/${connection.event_id}`}
-                        >
-                          {connection.event_title}
-                        </Link>
+                        {connection.event_title}
                       </h3>
 
                       {connection.explanation && (

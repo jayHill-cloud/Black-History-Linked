@@ -393,3 +393,7 @@
     transition: none;
   }
 }
+
+/* Keep search results heading visible below the sticky navbar on hash navigation. */
+#timeline-events-heading { scroll-margin-top: 125px; }
+#timeline-events-heading:focus { outline: none; }

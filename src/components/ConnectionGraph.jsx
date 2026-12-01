@@ -3,10 +3,43 @@ import {
   forwardRef,
   useEffect,
   useImperativeHandle,
-  useRef
+  useRef,
+  useState
 } from "react";
 import * as d3 from "d3";
 import "./ConnectionGraph.css";
+
+function reducedMotion() {
+  return typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+}
+
+function fitTransform(nodes, width, height) {
+  if (!nodes.length) return d3.zoomIdentity;
+  const xs = nodes.map((node) => node.x ?? width / 2);
+  const ys = nodes.map((node) => node.y ?? height / 2);
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  const minY = Math.min(...ys);
+  const maxY = Math.max(...ys);
+  const scale = Math.max(0.3, Math.min(2,
+    (width - 36) / (maxX - minX + 110),
+    (height - 36) / (maxY - minY + 110)
+  ));
+  const centerX = (minX + maxX) / 2;
+  const centerY = (minY + maxY) / 2;
+  return d3.zoomIdentity
+    .translate(width / 2 - centerX * scale, height / 2 - centerY * scale)
+    .scale(scale);
+}
+
+function camera(svg, zoom, method, argument, duration = 350) {
+  if (reducedMotion()) {
+    svg.call(method, argument);
+  } else {
+    svg.transition().duration(duration).call(method, argument);
+  }
+}
 
 const ConnectionGraph = forwardRef(function ConnectionGraph(
   { graph, onSelect, selected },
@@ -16,12 +49,33 @@ const ConnectionGraph = forwardRef(function ConnectionGraph(
 
   // Stores the active D3 zoom behavior and graph nodes.
   const graphControllerRef = useRef(null);
+  const [viewport, setViewport] = useState({ width: 1100, height: 650 });
+
+  // Match the SVG coordinate system to its actual CSS size. Otherwise a
+  // 1100px-wide desktop graph shrinks to illegible text on a 320px phone.
+  useEffect(() => {
+    const element = svgRef.current;
+    if (!element) return;
+    const measure = () => {
+      const rect = element.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const width = Math.max(280, Math.round(rect.width));
+      const height = Math.max(320, Math.round(rect.height));
+      setViewport((previous) => previous.width === width && previous.height === height
+        ? previous : { width, height });
+    };
+    measure();
+    const observer = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(measure) : null;
+    observer?.observe(element);
+    return () => observer?.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!graph || !svgRef.current) return;
 
-    const width = 1100;
-    const height = 650;
+    const { width, height } = viewport;
+    const compact = width < 650;
 
     // D3 changes node/link objects during simulation.
     // Clone the API data so React's state isn't mutated.
@@ -48,6 +102,8 @@ const ConnectionGraph = forwardRef(function ConnectionGraph(
       });
 
     svg.call(zoom);
+    // Avoid browser default double-tap handling when the graph is active.
+    svg.on("dblclick.zoom", null);
 
     graphControllerRef.current = {
       svg,
@@ -64,12 +120,14 @@ const ConnectionGraph = forwardRef(function ConnectionGraph(
         d3.forceLink(links)
           .id((node) => node.id)
           .distance((link) =>
-            link.type === "event-issue" ? 175 : 130
+            link.type === "event-issue"
+              ? (compact ? 112 : 175)
+              : (compact ? 95 : 130)
           )
       )
       .force(
         "charge",
-        d3.forceManyBody().strength(-320)
+        d3.forceManyBody().strength(compact ? -210 : -320)
       )
       .force(
         "center",
@@ -77,7 +135,7 @@ const ConnectionGraph = forwardRef(function ConnectionGraph(
       )
       .force(
         "collision",
-        d3.forceCollide().radius(65)
+        d3.forceCollide().radius(compact ? 47 : 65)
       );
 
     // Visible relationship lines
@@ -106,7 +164,7 @@ const ConnectionGraph = forwardRef(function ConnectionGraph(
       .join("line")
       .attr("class", "graph-link-target")
       .attr("stroke", "transparent")
-      .attr("stroke-width", 16)
+      .attr("stroke-width", compact ? 28 : 22)
       .style("cursor", "pointer")
       .on("click", (event, link) => {
         event.stopPropagation();
@@ -135,11 +193,9 @@ const ConnectionGraph = forwardRef(function ConnectionGraph(
       .data(nodes)
       .join("g")
       .attr("class", "graph-node")
-      .attr("role", "button")
-      .attr("tabindex", 0)
-      .attr("aria-label", (node) =>
-        `Explore ${node.title}`
-      )
+      // The keyboard/screen-reader interface is the searchable list beside
+      // the graph, so visual SVG points do not create hundreds of Tab stops.
+      .attr("tabindex", -1)
       .style("cursor", "pointer")
       .on("click", (event, node) => {
         event.stopPropagation();
@@ -148,16 +204,6 @@ const ConnectionGraph = forwardRef(function ConnectionGraph(
           kind: "node",
           ...node
         });
-      })
-      .on("keydown", (event, node) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-
-          onSelect({
-            kind: "node",
-            ...node
-          });
-        }
       });
 
     // Circle styles distinguish events and issues.
@@ -219,7 +265,7 @@ const ConnectionGraph = forwardRef(function ConnectionGraph(
     nodeElements.call(drag);
 
     // Update positions continuously during the simulation.
-    simulation.on("tick", () => {
+    function updatePositions() {
       linkLines
         .attr("x1", (link) => link.source.x)
         .attr("y1", (link) => link.source.y)
@@ -236,7 +282,17 @@ const ConnectionGraph = forwardRef(function ConnectionGraph(
         "transform",
         (node) => `translate(${node.x},${node.y})`
       );
-    });
+    }
+    simulation.on("tick", updatePositions);
+
+    // On narrow screens, settle the layout once and fit it into view.
+    // Respect reduced motion on all screen sizes by avoiding moving nodes.
+    if (compact || reducedMotion()) {
+      simulation.stop();
+      simulation.tick(160);
+      updatePositions();
+      svg.call(zoom.transform, fitTransform(nodes, width, height));
+    }
 
     return () => {
       simulation.stop();
@@ -246,7 +302,7 @@ const ConnectionGraph = forwardRef(function ConnectionGraph(
 
       graphControllerRef.current = null;
     };
-  }, [graph, onSelect]);
+  }, [graph, onSelect, viewport]);
 
 
   // =============================================
@@ -362,7 +418,7 @@ const ConnectionGraph = forwardRef(function ConnectionGraph(
         !highlightedLinkIds.has(link.id)
       );
 
-  }, [graph, selected]);
+  }, [graph, selected, viewport]);
 
 
   // =============================================
@@ -370,123 +426,44 @@ const ConnectionGraph = forwardRef(function ConnectionGraph(
   // =============================================
 
   useImperativeHandle(ref, () => ({
-
-    // ZOOM IN
     zoomIn() {
       const controller = graphControllerRef.current;
       if (!controller) return;
-
-      const { svg, zoom } = controller;
-
-      svg
-        .transition()
-        .duration(350)
-        .call(zoom.scaleBy, 1.35);
+      camera(controller.svg, controller.zoom, controller.zoom.scaleBy, 1.35);
     },
-
-    // ZOOM OUT
     zoomOut() {
       const controller = graphControllerRef.current;
       if (!controller) return;
-
-      const { svg, zoom } = controller;
-
-      svg
-        .transition()
-        .duration(350)
-        .call(zoom.scaleBy, 1 / 1.35);
+      camera(controller.svg, controller.zoom, controller.zoom.scaleBy, 1 / 1.35);
     },
-
-    // RESET VIEW / FIT THE NETWORK
+    pan(dx, dy) {
+      const controller = graphControllerRef.current;
+      if (!controller) return;
+      const { svg, zoom } = controller;
+      if (reducedMotion()) svg.call(zoom.translateBy, dx, dy);
+      else svg.transition().duration(200).call(zoom.translateBy, dx, dy);
+    },
     resetView() {
       const controller = graphControllerRef.current;
       if (!controller) return;
-
       const { svg, zoom, nodes, width, height } = controller;
-
-      if (nodes.length === 0) {
-        svg
-          .transition()
-          .duration(450)
-          .call(zoom.transform, d3.zoomIdentity);
-        return;
-      }
-
-      // Get current positions from the D3 simulation.
-      const xValues = nodes.map((node) => node.x ?? width / 2);
-      const yValues = nodes.map((node) => node.y ?? height / 2);
-
-      const minX = Math.min(...xValues);
-      const maxX = Math.max(...xValues);
-      const minY = Math.min(...yValues);
-      const maxY = Math.max(...yValues);
-
-      // Add padding for circles and labels.
-      const graphWidth = maxX - minX + 180;
-      const graphHeight = maxY - minY + 140;
-
-      const scale = Math.max(
-        0.3,
-        Math.min(
-          2,
-          (width - 80) / graphWidth,
-          (height - 80) / graphHeight
-        )
-      );
-
-      const centerX = (minX + maxX) / 2;
-      const centerY = (minY + maxY) / 2;
-
-      const transform = d3.zoomIdentity
-        .translate(
-          width / 2 - centerX * scale,
-          height / 2 - centerY * scale
-        )
-        .scale(scale);
-
-      svg
-        .transition()
-        .duration(550)
-        .call(zoom.transform, transform);
+      camera(svg, zoom, zoom.transform, fitTransform(nodes, width, height), 450);
     },
-
-    // FIND AND FOCUS ON A PARTICULAR NODE
     focusNode(nodeId) {
       const controller = graphControllerRef.current;
       if (!controller) return;
-
       const { svg, zoom, nodes, width, height } = controller;
-
-      const node = nodes.find(
-        (item) => item.id === nodeId
-      );
-
+      const node = nodes.find((item) => item.id === nodeId);
       if (!node) return;
-
-      // Maintain existing magnification if already zoomed in.
       const currentZoom = d3.zoomTransform(svg.node()).k;
-      const scale = Math.min(
-        3,
-        Math.max(1.6, currentZoom)
-      );
-
+      const scale = Math.min(3, Math.max(1.6, currentZoom));
       const x = node.x ?? width / 2;
       const y = node.y ?? height / 2;
-
-      // Place the selected node in the center.
       const transform = d3.zoomIdentity
-        .translate(
-          width / 2 - x * scale,
-          height / 2 - y * scale
-        )
+        .translate(width / 2 - x * scale, height / 2 - y * scale)
         .scale(scale);
-
-      svg
-        .transition()
-        .duration(650)
-        .call(zoom.transform, transform);
+      camera(svg, zoom, zoom.transform, transform, 450);
     }
-
   }), []);
 
 
@@ -495,7 +472,8 @@ const ConnectionGraph = forwardRef(function ConnectionGraph(
     <svg
       ref={svgRef}
       className="connection-graph-svg"
-      aria-label="Interactive graph of Black historical events and modern societal issues"
+      aria-hidden="true"
+      focusable="false"
     />
   );
 });

@@ -144,16 +144,18 @@ export default function EventDetails() {
               </span>
 
               <strong>
-                {event.exact_start_date
-                  ? new Date(
-                      event.exact_start_date
-                    ).toLocaleDateString("en-US", {
-                      timeZone: "UTC",
-                      month: "long",
-                      day: "numeric",
-                      year: "numeric",
-                    })
-                  : event.start_year ?? "Unknown"}
+                <time dateTime={event.exact_start_date
+                  ? String(event.exact_start_date).slice(0, 10)
+                  : event.start_year != null ? String(event.start_year) : undefined}>
+                  {event.exact_start_date
+                    ? new Date(event.exact_start_date).toLocaleDateString("en-US", {
+                        timeZone: "UTC",
+                        month: "long",
+                        day: "numeric",
+                        year: "numeric",
+                      })
+                    : event.start_year ?? "Unknown"}
+                </time>
               </strong>
             </div>
 
@@ -201,16 +203,13 @@ export default function EventDetails() {
             </p>
 
             {event.pathways?.length > 0 ? (
-              <div className="event-pathways">
+              <ul className="event-pathways" aria-label="Assigned historical pathways">
                 {event.pathways.map((pathway) => (
-                  <span
-                    key={pathway.pathway_id}
-                    className="event-pathway-tag"
-                  >
+                  <li key={pathway.pathway_id} className="event-pathway-tag">
                     {pathway.title}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             ) : (
               <p>
                 No historical pathways have been
@@ -228,23 +227,20 @@ export default function EventDetails() {
             <h2>Historical Connections</h2>
 
             {event.connections?.length > 0 ? (
-              <div className="event-connections">
+              <div className="event-connections" role="list" aria-label="Connected historical events">
                 {event.connections.map(
                   (connection, index) => (
                     <article
                       key={connection.connection_id ?? index}
                       className="event-connection-card"
+                      role="listitem"
                     >
                       <span className="event-connection-type">
                         {connection.relationship_type}
                       </span>
 
                       <h3>
-                        <Link
-                          to={`/events/${connection.related_event_id}`}
-                        >
-                          {connection.related_event_title}
-                        </Link>
+                        {connection.related_event_title}
                       </h3>
 
                       {connection.explanation && (
@@ -267,7 +263,7 @@ export default function EventDetails() {
                                 <li key={source.source_id}>
                                   {url ? (
                                     <a href={url} target="_blank" rel="noopener noreferrer">
-                                      {source.title} <span aria-hidden="true">↗</span>
+                                      {source.title} <span aria-hidden="true">↗</span><span className="visually-hidden"> (opens in a new tab)</span>
                                     </a>
                                   ) : (
                                     <strong>{source.title}</strong>
@@ -321,7 +317,7 @@ export default function EventDetails() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {source.title}
+                        {source.title}<span className="visually-hidden"> (opens in a new tab)</span>
                       </a>
                     ) : (
                       <strong>{source.title}</strong>

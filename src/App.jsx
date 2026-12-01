@@ -3,6 +3,7 @@ import { Link, Routes, Route, useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
+import About from "./pages/About";
 import Timeline from "./pages/Timeline";
 import EventDetails from "./pages/EventDetails";
 import Issues from "./pages/Issues";
@@ -22,12 +23,36 @@ function ScrollToSection() {
       const id = location.hash.substring(1);
 
       requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView();
+        const target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView();
+          // Headings and sections are normally not focusable; make the
+          // destination programmatically focusable after internal navigation.
+          if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+        }
       });
     } else {
       window.scrollTo(0, 0);
+      requestAnimationFrame(() => {
+        document.getElementById("main-content")?.focus({ preventScroll: true });
+      });
     }
-  }, [location.pathname, location.hash]);
+
+    // Route-specific document titles help screen-reader users identify pages
+    // during client-side navigation without a full-page reload.
+    const path = location.pathname;
+    const section = path.startsWith("/events/") ? "Historical Event"
+      : path.startsWith("/issues/") ? "Modern Issue"
+      : ({
+          "/": "Home", "/timeline": "Historical Timeline",
+          "/issues": "Modern Issues", "/connections": "Connections Graph",
+          "/about": "About", "/research-methodology": "Research & Methodology",
+          "/contribute": "Contribute Research",
+          "/admin/research-submissions": "Editorial Review",
+        }[path] || "Explore");
+    document.title = `${section} | Black History Linked`;
+  }, [location.pathname, location.search, location.hash]);
 
   return null;
 }
@@ -96,12 +121,14 @@ function NavbarTheme() {
         cancelAnimationFrame(animationFrame);
       }
     };
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.search, location.hash]);
 
   return null;
 }
 
 function App() {
+  const location = useLocation();
+
   return (
     <div className="app">
       <ScrollToSection />
@@ -117,11 +144,12 @@ function App() {
       <div id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/timeline" element={<Timeline />} />
+          <Route path="/timeline" element={<Timeline key={location.search} />} />
           <Route path="/events/:id" element={<EventDetails />} />
           <Route path="/issues" element={<Issues />} />
           <Route path="/issues/:id" element={<IssueDetails />} />
           <Route path="/connections" element={<Connections />} />
+          <Route path="/about" element={<About />} />
           <Route path="/research-methodology" element={<ResearchMethodology />} />
           <Route path="/contribute" element={<ContributeResearch />} />
           <Route path="/admin/research-submissions" element={<ReviewSubmissions />} />
@@ -129,13 +157,14 @@ function App() {
       </div>
 
       {/* Footer */}
-      <footer className="footer" id="about">
+      <footer className="footer">
         <div>
           <h3>Black History Linked</h3>
           <p>Connecting history, context, and the present.</p>
         </div>
 
         <div className="footer-research">
+          <Link to="/about">About the Project →</Link>
           <Link to="/research-methodology">Research &amp; Methodology →</Link>
           <Link to="/contribute">Contribute research or suggest a correction →</Link>
           <p className="copyright">Research transparency matters.</p>

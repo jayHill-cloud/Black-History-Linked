@@ -262,3 +262,13 @@
     transform: none;
   }
 }
+
+.home-page .about-project-link {
+  display: inline-block;
+  min-height: 44px;
+  padding: 11px 0;
+  margin-top: 14px;
+  color: #7c2420;
+  font-weight: 800;
+  text-underline-offset: 5px;
+}

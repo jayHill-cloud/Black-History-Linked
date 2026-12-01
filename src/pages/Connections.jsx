@@ -53,7 +53,7 @@ function ConnectionEvidence({ sources }) {
               <li key={source.source_id}>
                 {url ? (
                   <a href={url} target="_blank" rel="noopener noreferrer">
-                    {source.title} ↗
+                    {source.title} <span aria-hidden="true">↗</span><span className="visually-hidden"> (opens in a new tab)</span>
                   </a>
                 ) : (
                   <strong>{source.title}</strong>
@@ -90,6 +90,9 @@ export default function Connections() {
   const [showSearchResults, setShowSearchResults] = useState(false);
 
   const graphRef = useRef(null);
+  const selectedDetailsRef = useRef(null);
+  const [touchActive, setTouchActive] = useState(false);
+  const [browseTerm, setBrowseTerm] = useState("");
 
   // ============================================
   // LOAD GRAPH DATA FROM EXPRESS / POSTGRESQL
@@ -218,6 +221,43 @@ export default function Connections() {
     }
   }
 
+  // A complete text alternative to the canvas, including relationships.
+  // Keeping this separate from the SVG lets keyboard and screen-reader users
+  // select every historical topic without navigating hundreds of SVG points.
+  const accessibleNodes = useMemo(() => {
+    if (!filteredGraph) return [];
+    const query = browseTerm.trim().toLowerCase();
+    return [...filteredGraph.nodes]
+      .filter((node) => !query || (node.title || "").toLowerCase().includes(query))
+      .sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+  }, [filteredGraph, browseTerm]);
+
+  const accessibleLinks = useMemo(() => {
+    if (!filteredGraph) return [];
+    const byId = new Map(filteredGraph.nodes.map((node) => [node.id, node]));
+    const query = browseTerm.trim().toLowerCase();
+    return filteredGraph.links.map((link) => {
+      const source = byId.get(endpointId(link.source));
+      const target = byId.get(endpointId(link.target));
+      return { link, source, target };
+    }).filter(({ source, target, link }) => !query ||
+      `${source?.title || ""} ${target?.title || ""} ${link.relationship_type || ""}`
+        .toLowerCase().includes(query));
+  }, [filteredGraph, browseTerm]);
+
+  function selectAccessibleNode(node) {
+    setSelected({ ...node, kind: "node" });
+    graphRef.current?.focusNode(node.id);
+  }
+
+  function moveToSelectedDetails() {
+    const target = selectedDetailsRef.current;
+    if (!target) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    target.focus({ preventScroll: true });
+  }
+
   function clearPathwayFilter() {
     setSelectedPathway("all");
     setSelected(null);
@@ -284,7 +324,7 @@ export default function Connections() {
         </p>
       </header>
 
-      <section className="connections-content">
+      <section className="connections-content" aria-label="Explore historical relationships">
         {loading && <p role="status">Loading historical connections...</p>}
 
         {error && (
@@ -410,7 +450,7 @@ export default function Connections() {
               <div className="connections-zoom-controls">
                 <span>GRAPH CONTROLS</span>
 
-                <div className="connections-zoom-buttons">
+                <div className="connections-zoom-buttons" role="group" aria-label="Zoom and reset the graph">
                   <button
                     type="button"
                     onClick={() => graphRef.current?.zoomOut()}
@@ -437,8 +477,14 @@ export default function Connections() {
                       setSelected(null);
                     }}
                   >
-                    Reset View
+                    Fit Graph
                   </button>
+                </div>
+                <div className="connections-pan-buttons" role="group" aria-label="Pan the graph using buttons">
+                  <button type="button" onClick={() => graphRef.current?.pan(0, 85)} aria-label="Pan graph up">↑</button>
+                  <button type="button" onClick={() => graphRef.current?.pan(85, 0)} aria-label="Pan graph left">←</button>
+                  <button type="button" onClick={() => graphRef.current?.pan(-85, 0)} aria-label="Pan graph right">→</button>
+                  <button type="button" onClick={() => graphRef.current?.pan(0, -85)} aria-label="Pan graph down">↓</button>
                 </div>
               </div>
             </div>
@@ -459,6 +505,12 @@ export default function Connections() {
               </p>
             )}
 
+            <p className="visually-hidden" role="status">
+              {selected
+                ? `Selected ${selected.kind === "node" ? selected.title : "a historical relationship"}. Detailed information is available below the graph.`
+                : "No historical topic or relationship selected."}
+            </p>
+
             {/* GRAPH AND SIDEBAR */}
             <div className="connections-layout">
               {/* GRAPH */}
@@ -467,11 +519,24 @@ export default function Connections() {
                   <strong>Historical Network</strong>
 
                   <span>
-                    Drag nodes · Scroll to zoom · Drag background to pan
+                    Desktop: drag to pan, scroll to zoom. Mobile: turn on touch controls
+                    to drag or pinch. Keyboard: use buttons or browse the list below.
                   </span>
                 </div>
 
-                <div className="connections-graph-container">
+                <div className="connections-touch-controls">
+                  <button
+                    type="button"
+                    aria-pressed={touchActive}
+                    onClick={() => setTouchActive((previous) => !previous)}
+                  >
+                    {touchActive ? "Exit touch interaction (scroll page)" : "Enable touch interaction"}
+                  </button>
+                  <p>{touchActive
+                    ? "Drag with one finger to pan, pinch to zoom, or tap a point. Exit to scroll the page normally."
+                    : "Scroll the page normally, or enable touch interaction to use the graph."}</p>
+                </div>
+                <div className={`connections-graph-container${touchActive ? " is-touch-enabled" : ""}`}>
                   <ConnectionGraph
                     ref={graphRef}
                     graph={filteredGraph}
@@ -479,27 +544,85 @@ export default function Connections() {
                     selected={selected}
                   />
                 </div>
+                {selected && (
+                  <button className="connections-view-selection" type="button" onClick={moveToSelectedDetails}>
+                    Read selected details <span aria-hidden="true">↓</span>
+                  </button>
+                )}
 
                 <div className="connections-legend">
                   <span>
-                    <i className="legend-event" />
+                    <i className="legend-event" aria-hidden="true" />
                     Historical Event
                   </span>
 
                   <span>
-                    <i className="legend-issue" />
+                    <i className="legend-issue" aria-hidden="true" />
                     Modern Issue
                   </span>
 
                   <span>
-                    <i className="legend-relationship" />
+                    <i className="legend-relationship" aria-hidden="true" />
                     Historical Relationship
                   </span>
                 </div>
+
+                <details className="connections-accessible-browser">
+                  <summary>Browse all topics and relationships as a list (keyboard accessible)</summary>
+                  <div className="connections-accessible-content">
+                    <label htmlFor="connections-browse-filter">Filter topics and relationships</label>
+                    <input
+                      id="connections-browse-filter"
+                      type="search"
+                      value={browseTerm}
+                      onChange={(event) => setBrowseTerm(event.target.value)}
+                      placeholder="Filter the list by name"
+                    />
+                    <h3>Historical events and modern issues</h3>
+                    <p role="status">{accessibleNodes.length} matching topics</p>
+                    {accessibleNodes.length ? (
+                      <ul className="connections-accessible-list">
+                        {accessibleNodes.map((node) => (
+                          <li key={node.id}>
+                            <button
+                              type="button"
+                              aria-pressed={selected?.kind === "node" && selected.id === node.id}
+                              onClick={() => selectAccessibleNode(node)}
+                            >
+                              <strong>{node.title}</strong>
+                              <small>{node.type === "event" ? "Historical event" : "Modern issue"}</small>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : <p>No matching topics in this pathway.</p>}
+                    <h3>Historical relationships</h3>
+                    <p>{accessibleLinks.length} matching relationships</p>
+                    {accessibleLinks.length ? (
+                      <ul className="connections-accessible-list">
+                        {accessibleLinks.map(({ link, source, target }) => (
+                          <li key={link.id}>
+                            <button
+                              type="button"
+                              aria-pressed={selected?.kind === "connection" && selected.id === link.id}
+                              onClick={() => selectConnection(link)}
+                            >
+                              <strong>{source?.title || "Unknown event"} and {target?.title || "Unknown issue"}</strong>
+                              <small>{(link.relationship_type || "Historical relationship").replaceAll("_", " ")}</small>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : <p>No matching relationships in this pathway.</p>}
+                    <p>Choose a topic or relationship, then use “Read selected details” to review its description and sources.</p>
+                  </div>
+                </details>
               </div>
 
               {/* SIDEBAR */}
               <aside
+                ref={selectedDetailsRef}
+                tabIndex={-1}
                 className="connections-sidebar"
                 aria-label="Selected historical information"
               >
